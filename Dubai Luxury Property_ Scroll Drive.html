@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurum Estates — Dubai Private Real Estate Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af6a;--gold2:#f1d9a0;--ink:#07080d;--txt:#f3ede2;--mut:#b9b1a2;--glass:rgba(10,10,16,.55);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;background:linear-gradient(#07080dcc,transparent)}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;letter-spacing:.28em;color:var(--gold2);cursor:pointer;text-transform:uppercase}
+.links{display:flex;gap:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.links a{color:var(--txt);text-decoration:none;opacity:.8;cursor:pointer;transition:.3s}.links a:hover{color:var(--gold);opacity:1}
+.btn{display:inline-block;padding:14px 28px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;background:transparent;transition:.35s;font-family:inherit}
+.btn:hover,.btn.solid{background:var(--gold);color:#16120a}.btn.solid:hover{background:var(--gold2)}
+#burger{display:none;background:none;border:0;color:var(--gold2);font-size:26px;cursor:pointer}
+section{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:110px 6vw 60px}
+.wrap{max-width:1100px;width:100%}
+.eyebrow{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.02}
+h1{font-size:clamp(46px,8vw,112px)}h2{font-size:clamp(34px,5vw,66px);margin-bottom:22px}
+h1 em,h2 em{color:var(--gold2);font-style:italic}
+p.lead{max-width:560px;color:var(--mut);font-size:17px;line-height:1.7;margin:26px 0 36px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:34px}
+.card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #d4af6a33;padding:30px 26px;cursor:pointer;transition:.4s;text-decoration:none;color:inherit;display:block}
+.card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 20px 50px #d4af6a22}
+.card b{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:500;display:block;margin:8px 0 12px;color:var(--gold2)}
+.card span.n{font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.card p{font-size:14px;line-height:1.65;color:var(--mut)}.card i{display:block;margin-top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-style:normal}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:1px solid #d4af6a55;padding:5px 10px;color:var(--gold2)}
+.panel{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #d4af6a33;padding:clamp(26px,4vw,52px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:grid;gap:14px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch{border:1px solid #d4af6a44;padding:14px;cursor:pointer;font-size:13px;transition:.3s;text-align:left;background:transparent;color:var(--txt);font-family:inherit}
+.ch.on,.ch:hover{border-color:var(--gold);background:#d4af6a22;color:var(--gold2)}
+input,select{background:#0a0a12aa;border:1px solid #d4af6a44;color:var(--txt);padding:14px;font:inherit;font-size:14px;width:100%}
+input:focus,select:focus{outline:0;border-color:var(--gold)}
+#hud{position:fixed;right:4vw;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:10;text-align:right;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+#hud b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;letter-spacing:.08em;font-weight:500;text-transform:none;color:var(--txt)}
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--gold);z-index:11;width:0}
+#dots{position:fixed;left:2vw;top:50%;transform:translateY(-50%);z-index:10;display:grid;gap:14px}
+#dots a{width:8px;height:8px;border:1px solid var(--gold);border-radius:50%;cursor:pointer;display:block;transition:.3s}#dots a.on{background:var(--gold);transform:scale(1.4)}
+footer{position:relative;z-index:2;background:#07080d;padding:70px 6vw 40px;border-top:1px solid #d4af6a33}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:34px;font-size:13px;color:var(--mut);line-height:1.9}
+footer h4{color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px;font-weight:400}
+footer a{color:var(--mut);text-decoration:none;cursor:pointer;display:block}footer a:hover{color:var(--gold2)}
+.copy{margin-top:40px;font-size:11px;color:#6d675c;letter-spacing:.1em}
+#wa{position:fixed;left:4vw;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:12;width:50px;height:50px;border-radius:50%;background:var(--gold);color:#16120a;display:grid;place-items:center;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.05em;box-shadow:0 8px 30px #d4af6a55}
+@media(max-width:860px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#07080df2;padding:24px 6vw;gap:20px}.links.open{display:flex}#burger{display:block}.two,.fg{grid-template-columns:1fr}#dots{display:none}nav>.btn{display:none}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><div id="bar"></div>
+<nav>
+  <div class="logo" data-go="top">Aurum</div>
+  <div class="links" id="links">
+    <a data-go="top">Home</a><a data-go="services">Buy</a><a data-go="services">Sell</a><a data-go="services">Rent</a><a data-go="services">Off-Plan</a><a data-go="districts">Districts</a><a data-go="why">About</a><a data-go="contact">Contact</a>
+  </div>
+  <a class="btn" data-go="brief">Get a Valuation</a>
+  <button id="burger" aria-label="Menu">☰</button>
+</nav>
+<div id="dots"></div>
+<div id="hud">Now passing<b id="place">Sheikh Zayed Road</b></div>
+<a id="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+
+<section id="top"><div class="wrap">
+  <div class="eyebrow">Dubai · Private Real Estate Advisory</div>
+  <h1>The road to<br>your <em>next address</em><br>starts here.</h1>
+  <p class="lead">Honest counsel for buyers, sellers and investors across Dubai’s most coveted addresses. Scroll to begin the drive.</p>
+  <div class="row"><a class="btn solid" data-go="districts">Explore Properties</a><a class="btn" data-go="brief">Get a Valuation</a></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="eyebrow">What we do</div>
+  <h2>Four ways to <em>move</em>.</h2>
+  <div class="grid">
+    <a class="card" data-pick="Buy"><span class="n">01</span><b>Buy</b><p>Residences and investments matched to your portfolio, lifestyle and long-term strategy.</p><i>Start a brief →</i></a>
+    <a class="card" data-pick="Sell"><span class="n">02</span><b>Sell</b><p>Precise pricing, discreet marketing and a qualified buyer network, from instruction to completion.</p><i>Request valuation →</i></a>
+    <a class="card" data-pick="Rent"><span class="n">03</span><b>Rent</b><p>Furnished residences and long-term leases across Dubai’s most sought-after addresses.</p><i>Find a lease →</i></a>
+    <a class="card" data-pick="Off-Plan"><span class="n">04</span><b>Off-Plan</b><p>Early-stage opportunities with developer access, payment plans and honest risk guidance.</p><i>See launches →</i></a>
+  </div>
+</div></section>
+
+<section id="districts"><div class="wrap">
+  <div class="eyebrow">Signature districts</div>
+  <h2>Where the <em>skyline</em> lives.</h2>
+  <div class="grid">
+    <a class="card" data-pick="Buy"><span class="n">DOWNTOWN</span><b>Burj District</b><p>Penthouses and sky residences beside the world’s tallest tower and the fountains.</p><div class="tags"><span class="tag">Apartments</span><span class="tag">Penthouses</span></div></a>
+    <a class="card" data-pick="Buy"><span class="n">PALM JUMEIRAH</span><b>The Palm</b><p>Beachfront villas and signature residences on the iconic island.</p><div class="tags"><span class="tag">Villas</span><span class="tag">Waterfront</span></div></a>
+    <a class="card" data-pick="Buy"><span class="n">DUBAI MARINA</span><b>The Marina</b><p>High-rise living along the yacht-lined promenade, steps from the sea.</p><div class="tags"><span class="tag">Sea views</span><span class="tag">Rental yield</span></div></a>
+    <a class="card" data-pick="Off-Plan"><span class="n">CREEK HARBOUR</span><b>Creek Harbour</b><p>The city’s next skyline: off-plan launches with views over the creek.</p><div class="tags"><span class="tag">Off-plan</span><span class="tag">Growth</span></div></a>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap two">
+  <div><div class="eyebrow">Why Aurum</div><h2>The right advice comes <em>before</em> the transaction.</h2>
+  <p class="lead">Every journey is different. We help you understand the market and decide on your own objectives, not ours.</p><a class="btn" data-go="brief">Speak to an advisor</a></div>
+  <div class="panel" style="display:grid;gap:26px">
+    <div><span class="n eyebrow">01</span><h2 style="font-size:32px;margin:0 0 6px">Honest advice</h2><p style="color:var(--mut);font-size:14px">We say what we think, including when the answer is to wait.</p></div>
+    <div><span class="n eyebrow">02</span><h2 style="font-size:32px;margin:0 0 6px">Full transparency</h2><p style="color:var(--mut);font-size:14px">No hidden fees, no inflated valuations, no surprises.</p></div>
+    <div><span class="n eyebrow">03</span><h2 style="font-size:32px;margin:0 0 6px">Selective by design</h2><p style="color:var(--mut);font-size:14px">A limited number of clients, so every mandate gets full attention.</p></div>
+  </div>
+</div></section>
+
+<section id="brief"><div class="wrap two">
+  <div><div class="eyebrow">Submit your brief</div><h2>Tell us what you’re <em>looking for</em>.</h2>
+  <p class="lead">An advisor responds within 24 hours with a curated shortlist. Discreet, matched precisely, with access to off-market opportunities.</p></div>
+  <div class="panel"><form id="f">
+    <div class="choices" id="ch"><button type="button" class="ch on">Looking to buy</button><button type="button" class="ch">Ready to sell</button><button type="button" class="ch">Looking to rent</button><button type="button" class="ch">Exploring off-plan</button></div>
+    <input required placeholder="Full name"><input required type="email" placeholder="Email"><input placeholder="Phone / WhatsApp">
+    <select><option>Preferred district</option><option>Downtown</option><option>Palm Jumeirah</option><option>Dubai Marina</option><option>Creek Harbour</option><option>Open to advice</option></select>
+    <button class="btn solid" type="submit" id="sub">Submit my brief</button>
+  </form></div>
+</div></section>
+
+<section id="contact"><div class="wrap" style="text-align:center">
+  <div class="eyebrow">Get started</div><h2>Ready to make the <em>right move</em>?</h2>
+  <p class="lead" style="margin:20px auto 36px">Acquiring, divesting or building a portfolio, speak with an advisor who understands what is at stake.</p>
+  <div class="row" style="justify-content:center"><a class="btn solid" href="mailto:hello@example.com">Book a Consultation</a><a class="btn" data-go="districts">Browse Properties</a></div>
+</div></section>
+
+<footer><div class="fg">
+  <div><div class="logo" style="font-size:20px">Aurum</div><p style="margin-top:10px">Dubai real estate advisory. The right advice comes before the transaction.</p></div>
+  <div><h4>Properties</h4><a data-go="services">Buy</a><a data-go="services">Off-Plan</a><a data-go="services">Sell</a><a data-go="services">Rent</a></div>
+  <div><h4>Company</h4><a data-go="why">About</a><a data-go="why">Team</a><a data-go="contact">Contact</a></div>
+  <div><h4>Visit</h4>Dubai, UAE<br>+971 0 000 0000<br>hello@example.com</div>
+</div><div class="copy">© 2026 Aurum Estates. RERA licensed. Concept redesign.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),sec=[...document.querySelectorAll('section')];
+// nav
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){const id=t.dataset.go;document.getElementById(id).scrollIntoView({behavior:'smooth'});$('#links').classList.remove('open')}
+const c=e.target.closest('[data-pick]');if(c){const m={Buy:0,Sell:1,Rent:2,'Off-Plan':3};pick(m[c.dataset.pick]);document.getElementById('brief').scrollIntoView({behavior:'smooth'})}});
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+const chs=[...document.querySelectorAll('.ch')];function pick(i){chs.forEach((c,j)=>c.classList.toggle('on',i===j))}
+chs.forEach((c,i)=>c.onclick=()=>pick(i));
+$('#f').onsubmit=e=>{e.preventDefault();$('#sub').textContent='Thank you — an advisor will be in touch';$('#sub').disabled=true};
+const dots=$('#dots');sec.forEach(s=>{const a=document.createElement('a');a.dataset.go=s.id;dots.appendChild(a)});
+// scene
+const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.5,900);
+const sk=document.createElement('canvas');sk.width=2;sk.height=256;const sx=sk.getContext('2d'),g=sx.createLinearGradient(0,0,0,256);
+g.addColorStop(0,'#05060f');g.addColorStop(.55,'#1b1530');g.addColorStop(.85,'#7a4a3c');g.addColorStop(1,'#e8a864');sx.fillStyle=g;sx.fillRect(0,0,2,256);
+S.background=new THREE.CanvasTexture(sk);S.fog=new THREE.Fog(0x4a2f3a,60,520);
+S.add(new THREE.HemisphereLight(0xffd9a8,0x1a1530,.8));const dl=new THREE.DirectionalLight(0xffc88a,1.1);dl.position.set(-40,60,-30);S.add(dl);
+// window textures
+function wtex(){const c=document.createElement('canvas');c.width=64;c.height=128;const x=c.getContext('2d');x.fillStyle='#0d1018';x.fillRect(0,0,64,128);
+for(let i=0;i<8;i++)for(let j=0;j<16;j++)if(Math.random()<.45){x.fillStyle=Math.random()<.7?'#f6d58f':'#9fc6ff';x.globalAlpha=.5+Math.random()*.5;x.fillRect(i*8+1,j*8+2,5,4)}
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const mats=[0,1,2].map(()=>new THREE.MeshLambertMaterial({map:wtex(),emissive:0x2a2010,emissiveMap:null}));
+const L=2600,box=new THREE.BoxGeometry(1,1,1);
+function bld(x,z,w,h,d,m){const b=new THREE.Mesh(box,mats[m]);b.scale.set(w,h,d);b.position.set(x,h/2,z);
+const mt=mats[m].clone();mt.map=mats[m].map.clone();mt.map.needsUpdate=true;mt.map.repeat.set(Math.max(1,w/6|0),Math.max(2,h/9|0));b.material=mt;S.add(b);return b}
+for(let i=0;i<230;i++){const z=-i*11.5-Math.random()*6;for(const s of[-1,1]){const far=Math.random()<.35?30:0,h=25+Math.random()*(60+i*.12)+(i>150?40:0);
+bld(s*(17+far+Math.random()*22),z,7+Math.random()*9,h,8+Math.random()*8,i%3)}}
+// Burj-style spire
+const BX=-30,BZ=-2150,mg=new THREE.MeshLambertMaterial({color:0xcfd6e6,emissive:0x262a3a});
+[[9,0,60],[7,60,60],[5.5,120,60],[4,180,50],[2.6,230,40],[1.2,270,40]].forEach(([r,y,h])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r*.8,r,h,6),mg);c.position.set(BX,y+h/2,BZ);S.add(c)});
+const tip=new THREE.Mesh(new THREE.SphereGeometry(1.4,12,12),new THREE.MeshBasicMaterial({color:0xffe2a0}));tip.position.set(BX,312,BZ);S.add(tip);
+// ground + sea
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(1500,L+600),new THREE.MeshLambertMaterial({color:0x14121c}));gr.rotation.x=-Math.PI/2;gr.position.set(0,-.1,-L/2);S.add(gr);
+const rd=new THREE.Mesh(new THREE.PlaneGeometry(11,L+600),new THREE.MeshLambertMaterial({color:0x08080c}));rd.rotation.x=-Math.PI/2;rd.position.set(0,0,-L/2);S.add(rd);
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshBasicMaterial({color:0x1d3a55}));sea.rotation.x=-Math.PI/2;sea.position.set(-520,-.05,-1500);S.add(sea);
+// dashes + lamps
+const dm=new THREE.InstancedMesh(new THREE.PlaneGeometry(.3,4),new THREE.MeshBasicMaterial({color:0xd4af6a}),260),lm=new THREE.InstancedMesh(new THREE.SphereGeometry(.45,8,8),new THREE.MeshBasicMaterial({color:0xffdf9a}),260);
+const o=new THREE.Object3D();for(let i=0;i<260;i++){o.position.set(0,.02,-i*10);o.rotation.x=-Math.PI/2;o.updateMatrix();dm.setMatrixAt(i,o.matrix)}
+for(let i=0;i<130;i++)for(let s=0;s<2;s++){o.rotation.set(0,0,0);o.position.set(s?-6.5:6.5,6,-i*20);o.updateMatrix();lm.setMatrixAt(i*2+s,o.matrix)}
+S.add(dm,lm);
+// car
+const car=new THREE.Group(),bm=new THREE.MeshStandardMaterial({color:0x101114,metalness:.9,roughness:.25});
+const b1=new THREE.Mesh(new THREE.BoxGeometry(2,.55,4.4),bm);b1.position.y=.65;const b2=new THREE.Mesh(new THREE.BoxGeometry(1.7,.5,2.2),new THREE.MeshStandardMaterial({color:0x1a1c22,metalness:1,roughness:.1}));b2.position.set(0,1.15,.2);
+const tl=new THREE.Mesh(new THREE.BoxGeometry(1.8,.14,.1),new THREE.MeshBasicMaterial({color:0xff2a2a}));tl.position.set(0,.8,2.2);
+const hl=new THREE.Mesh(new THREE.BoxGeometry(1.7,.1,.1),new THREE.MeshBasicMaterial({color:0xfff2c8}));hl.position.set(0,.7,-2.2);
+car.add(b1,b2,tl,hl);const wm=new THREE.MeshStandardMaterial({color:0x050505});
+[[-1,-1.4],[1,-1.4],[-1,1.4],[1,1.4]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.35,16),wm);w.rotation.z=Math.PI/2;w.position.set(x,.42,z);car.add(w)});
+const glow=new THREE.PointLight(0xff3a3a,1.2,14);glow.position.set(0,1,3.5);car.add(glow);S.add(car);
+// loop
+const places=[[0,'Sheikh Zayed Road'],[.25,'Business Bay'],[.5,'Downtown Dubai'],[.72,'Marina Waterfront'],[.9,'Burj District']];
+let sp=0,tp=0;
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+function frame(){const max=document.documentElement.scrollHeight-innerHeight;tp=max>0?scrollY/max:0;sp+=(tp-sp)*.06;
+const z=-sp*(L-500)-10,x=Math.sin(sp*26)*1.3;car.position.set(x,0,z);car.rotation.y=-Math.cos(sp*26)*.04;
+const t=performance.now()/1000;cam.position.set(x*.6+Math.sin(t*.4)*.3,3+Math.sin(sp*Math.PI*6)*.6,z+10);cam.lookAt(x*.4,2.2,z-22);
+const bx=Math.abs(sp);let pl=places[0][1];places.forEach(p=>{if(sp>=p[0])pl=p[1]});$('#place').textContent=pl;$('#bar').style.width=sp*100+'%';
+const mid=scrollY+innerHeight/2;let ai=0;sec.forEach((s,i)=>{if(mid>=s.offsetTop)ai=i});[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===ai));
+R.render(S,cam);requestAnimationFrame(frame)}frame();
+})();
+</script>
+</body>
+</html>
